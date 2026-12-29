@@ -1,0 +1,172 @@
+/* The side panels, beside the coding app's main area. */
+
+.dock,
+.strip {
+	position: relative;
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	min-block-size: 0;
+	min-inline-size: 0;
+	background: var(--semantic-color-background-canvas);
+}
+
+/* The column's border ends below the window's title row: the page's own items lie there, wider than a closed column. */
+.dock::before,
+.strip::before {
+	position: absolute;
+	inset-block: var(--title-row-block-size, 0px) 0;
+	inset-inline-start: 0;
+	inline-size: var(--semantic-dimension-border-width-small);
+	background: var(--semantic-color-border-secondary);
+	content: "";
+}
+
+.dock {
+	inline-size: clamp(16rem, var(--dock-width, 27rem), 55vw);
+}
+
+.strip {
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+	padding-inline: var(--semantic-dimension-space-padding-x-small);
+}
+
+/* The window's title row lies over the column's top. */
+.titleRow {
+	--app-region: drag;
+	flex: none;
+	block-size: var(--title-row-block-size, 0px);
+}
+
+/* The open dock has its own tabs below the window row, which still holds the window controls across the page. */
+.reservedTitleRow {
+	position: absolute;
+	inset-block-start: 0;
+	inset-inline-end: 0;
+	block-size: var(--title-row-block-size, 0px);
+	inline-size: 100vw;
+	pointer-events: none;
+}
+
+.edge {
+	position: absolute;
+	inset-block: var(--title-row-block-size, 0px) 0;
+	inset-inline-start: calc(-1 * var(--semantic-dimension-space-padding-x-small));
+	inline-size: calc(2 * var(--semantic-dimension-space-padding-x-small));
+	z-index: 2;
+	cursor: col-resize;
+	outline: none;
+	touch-action: none;
+}
+
+.edge:is(:hover, :focus-visible) {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.tabs {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-block-size: 0;
+	margin-inline-start: var(--semantic-dimension-border-width-small);
+}
+
+/* Match Coding's view tab height; the selected tab meets its pane with no line between them. */
+.bar {
+	--line: var(--semantic-dimension-border-width-default);
+	display: flex;
+	flex: none;
+	align-items: center;
+	min-block-size: calc(var(--semantic-dimension-size-large) - var(--semantic-dimension-space-padding-x-small));
+	background: var(--semantic-color-background-surface);
+	box-shadow: inset 0 calc(-1 * var(--line)) var(--semantic-color-border-secondary);
+}
+
+.barTitle {
+	flex: 1;
+	padding-inline: var(--semantic-dimension-space-padding-small);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+}
+
+.list {
+	flex: 1;
+	align-self: stretch;
+	gap: 0;
+	border: none;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+}
+
+.tab {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	max-inline-size: min(12rem, 100%);
+	padding: 0 var(--semantic-dimension-space-padding-small);
+	border-inline-end: var(--line) solid var(--semantic-color-border-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.tab > svg {
+	flex: none;
+	inline-size: var(--semantic-dimension-size-icon);
+	block-size: var(--semantic-dimension-size-icon);
+}
+
+.tab > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab[data-active] {
+	background: var(--semantic-color-background-canvas);
+	box-shadow: inset 0 var(--line) var(--semantic-color-background-fill-selected);
+}
+
+.tab:hover:not([data-active]) {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.tab:focus-visible {
+	outline-offset: calc(-1 * var(--semantic-dimension-border-width-focus-halo));
+}
+
+.mirrored {
+	display: inline-flex;
+	scale: -1 1;
+}
+
+.none {
+	padding: var(--semantic-dimension-space-padding-medium);
+	color: var(--semantic-color-text-secondary);
+}
+
+/* A panel is drawn as a thread's tab is: it fills its box and scrolls inside. */
+.body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-block-size: 0;
+	min-inline-size: 0;
+	padding-block-start: 0;
+	overflow: auto;
+}
+
+.body[hidden] {
+	display: none;
+}
+
+.body > * {
+	flex: 1;
+	min-block-size: 0;
+}
+
+/* The terminals' own list starts at its least width here; the reader's drag still sets it. */
+.body [data-terminals-list]:not([style]) {
+	inline-size: 0;
+}

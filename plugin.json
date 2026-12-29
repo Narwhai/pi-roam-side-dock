@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "roman.side-dock",
+	"version": "0.1.0",
+	"title": "Side dock",
+	"description": "Tabs at the right of a thread, such as JJ and Terminals, that stay while you switch threads and follow each one's folder.",
+	"icon": "view_column_2",
+	"requires": ["pi.chrome", "pi.coding", "pi.commands", "pi.layout", "pi.transcript"]
+}
